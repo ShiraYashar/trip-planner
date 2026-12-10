@@ -5,13 +5,13 @@ import { environment } from '../../environments/environment';
 import { Trip } from '../models/trip';
 import { TripPage } from '../models/trip-page';
 import { TripInput } from '../models/trip-input';
-import { AuthService } from './auth.service';
+import { AuthService } from './auth-service';
 
 // שירות הטיולים - כל הפניות לשרת שקשורות לטיולים
 @Injectable({ providedIn: 'root' })
 export class TripService {
   private http = inject(HttpClient);
-  private auth = inject(AuthService);
+  private authService = inject(AuthService);
   private baseUrl = `${environment.apiUrl}/trips`;
 
   // GET /trips?page=1&pageSize=6 - קבלת עמוד אחד מרשימת הטיולים
@@ -45,7 +45,7 @@ export class TripService {
 
   // בונה את ?userId= מהמשתמש המחובר (אורח = 0, והשרת יחזיר 403)
   private userParams(): HttpParams {
-    const userId = this.auth.currentUser()?.id ?? 0;
+    const userId = this.authService.currentUser()?.id ?? 0;
     return new HttpParams().set('userId', userId);
   }
 }
