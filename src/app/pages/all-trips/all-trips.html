@@ -1,0 +1,9 @@
+<h2>All Trips</h2>
+
+@if (loading()) {
+  <p>טוען...</p>
+} @else if (errorMessage()) {
+  <p>{{ errorMessage() }}</p>
+} @else {
+  <app-trip-list [trips]="trips()" />
+}

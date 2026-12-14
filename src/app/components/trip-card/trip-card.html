@@ -1,0 +1,14 @@
+<div class="card">
+  @if (trip().imageUrl) {
+    <img [src]="trip().imageUrl" [alt]="trip().name" class="image" />
+  } @else {
+    <div class="image no-image">אין תמונה</div>
+  }
+
+  <div class="body">
+    <h3 class="name">{{ trip().name }}</h3>
+    <p class="destination">{{ trip().destination }}</p>
+
+    <a [routerLink]="['/home/trip-details', trip().id]" class="view-button">צפייה</a>
+  </div>
+</div>

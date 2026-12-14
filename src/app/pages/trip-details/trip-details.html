@@ -1,0 +1,28 @@
+<a routerLink="/home/all-trips" class="back-link">→ חזרה לכל הטיולים</a>
+
+@if (loading()) {
+  <p>טוען...</p>
+} @else if (errorMessage()) {
+  <p class="error">{{ errorMessage() }}</p>
+} @else if (trip(); as trip) {
+  <div class="details">
+    @if (trip.imageUrl) {
+      <img [src]="trip.imageUrl" [alt]="trip.name" class="image" />
+    } @else {
+      <div class="image no-image">אין תמונה</div>
+    }
+
+    <div class="info">
+      <h2 class="name">{{ trip.name }}</h2>
+
+      <p><strong>יעד:</strong> {{ trip.destination }}</p>
+      <p><strong>תאריך:</strong> {{ trip.date | date: 'dd/MM/yyyy' }}</p>
+      <p><strong>מחיר:</strong> {{ trip.price }} ₪</p>
+      <p><strong>נרשמים:</strong> {{ trip.registeredCount }} מתוך {{ trip.maxPeople }}</p>
+
+      <p class="description">{{ trip.description }}</p>
+
+      <!-- כאן השותפה תוסיף את אזור ההרשמה לטיול (קומפוננטה נפרדת) -->
+    </div>
+  </div>
+}

@@ -1,6 +1,6 @@
 export interface TripInput {
-    name :string;
-    destination: string;
+  name: string;
+  destination: string;
   date: string;
   price: number;
   maxPeople: number;
