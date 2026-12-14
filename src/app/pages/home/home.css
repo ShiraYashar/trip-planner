@@ -37,3 +37,23 @@
 .content {
   padding: 24px;
 }
+.nav {
+  align-items: center;
+}
+
+.user-name {
+  font-weight: bold;
+}
+
+.logout {
+  background: transparent;
+  color: white;
+  border: 1px solid white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.logout:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
