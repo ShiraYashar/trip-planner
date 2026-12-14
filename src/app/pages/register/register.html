@@ -1,1 +1,56 @@
-<p>register works!</p>
+<div class="form-card">
+  <h2>הרשמה</h2>
+
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+    <label>
+      שם משתמש
+      <input type="text" formControlName="name" />
+    </label>
+    @if (registerForm.controls.name.touched && registerForm.controls.name.errors; as errors) {
+      @if (errors['required']) { <p class="field-error">שדה חובה</p> }
+      @else if (errors['minlength'] || errors['maxlength']) { <p class="field-error">בין 3 ל-20 תווים</p> }
+      @else if (errors['pattern']) { <p class="field-error">רק אותיות באנגלית, ספרות וקו תחתון, בלי רווחים</p> }
+    }
+
+    <label>
+      שם מלא
+      <input type="text" formControlName="fullName" />
+    </label>
+    @if (registerForm.controls.fullName.touched && registerForm.controls.fullName.invalid) {
+      <p class="field-error">שדה חובה</p>
+    }
+
+    <label>
+      סיסמה
+      <input type="password" formControlName="password" />
+    </label>
+    @if (registerForm.controls.password.touched && registerForm.controls.password.errors; as errors) {
+      @if (errors['required']) { <p class="field-error">שדה חובה</p> }
+      @else if (errors['minlength']) { <p class="field-error">לפחות 8 תווים</p> }
+      @else if (errors['pattern']) { <p class="field-error">חייבת להכיל לפחות ספרה אחת ואות אחת באנגלית</p> }
+    }
+
+    <label>
+      אימות סיסמה
+      <input type="password" formControlName="verifyPassword" />
+    </label>
+    @if (registerForm.controls.verifyPassword.touched) {
+      @if (registerForm.controls.verifyPassword.invalid) {
+        <p class="field-error">שדה חובה</p>
+      } @else if (registerForm.errors?.['passwordsMismatch']) {
+        <p class="field-error">הסיסמאות אינן זהות</p>
+      }
+    }
+
+    @if (errorMessage()) {
+      <p class="error">{{ errorMessage() }}</p>
+    }
+
+    <button type="submit">הרשמה</button>
+  </form>
+
+  <p class="switch">
+    כבר רשומה? <a routerLink="/login" [queryParams]="{ returnUrl: returnUrl() }">להתחברות</a>
+  </p>
+  <a routerLink="/home/all-trips" class="back">חזרה לטיולים</a>
+</div>
