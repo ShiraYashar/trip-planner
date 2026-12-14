@@ -7,5 +7,6 @@ export interface Trip {
   maxPeople: number;
   description: string;
   imageUrl: string;
-  registeredCount?: number;
+  registeredCount: number;
+  tags: string[];
 }
