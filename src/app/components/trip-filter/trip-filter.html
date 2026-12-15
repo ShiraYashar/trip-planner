@@ -1,0 +1,30 @@
+<form class="filter" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+  <label>יעד <input type="text" formControlName="destination" /></label>
+  <label>מתאריך <input type="date" formControlName="fromDate" /></label>
+  <label>עד תאריך <input type="date" formControlName="toDate" /></label>
+  <label>ממחיר <input type="number" min="0" formControlName="minPrice" /></label>
+  <label>עד מחיר <input type="number" min="0" formControlName="maxPrice" /></label>
+
+  <label>
+    מיון לפי
+    <select formControlName="sortBy">
+      <option value="date">תאריך</option>
+      <option value="price">מחיר</option>
+    </select>
+  </label>
+
+  <label>
+    סדר
+    <select formControlName="sortDir">
+      <option value="asc">עולה</option>
+      <option value="desc">יורד</option>
+    </select>
+  </label>
+
+  <button type="submit">סנן</button>
+  <button type="button" (click)="clear()">נקה</button>
+
+  @if (filterForm.errors?.['priceRange']) {
+    <p class="error">מחיר המינימום גדול ממחיר המקסימום</p>
+  }
+</form>

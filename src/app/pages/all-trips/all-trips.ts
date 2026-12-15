@@ -1,30 +1,61 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
+import { Subscription } from 'rxjs';
 import { TripService } from '../../services/trip-service';
 import { Trip } from '../../models/trip';
+import { TripQuery } from '../../models/trip-query';
 import { TripList } from '../../components/trip-list/trip-list';
+import { TripFilter } from '../../components/trip-filter/trip-filter';
 
 @Component({
-  imports: [TripList],
+  imports: [TripList, TripFilter],
   selector: 'app-all-trips',
   styleUrl: './all-trips.css',
   templateUrl: './all-trips.html',
 })
-export class AllTrips implements OnInit{
+export class AllTrips implements OnInit {
   private tripService = inject(TripService);
 
   trips = signal<Trip[]>([]);       // רשימת הטיולים שמוצגים
   loading = signal(true);           // האם עדיין טוענים מהשרת
   errorMessage = signal('');        // הודעת שגיאה (ריק = אין שגיאה)
- 
-   // רץ פעם אחת כשהדף נפתח
+  hasMore = signal(false);          // האם יש בשרת עוד טיולים להציג
+
+  private readonly pageSize = 5;    // כמה טיולים מביאים בכל פעם
+  private currentPage = 1;          // העמוד האחרון שנטען
+  private query?: TripQuery;        // הסינון הנוכחי (ריק = בלי סינון)
+  private request?: Subscription;   // הבקשה האחרונה לשרת
+
+  // רץ פעם אחת כשהדף נפתח
   ngOnInit(): void {
-    this.tripService.getTrips(1, 6).subscribe({
-      // הצלחה - השרת החזיר עמוד של טיולים
-      next: (page) => {
-        this.trips.set(page.items);
+    this.loadPage(1);
+  }
+
+  // הסינון השתנה - מנקים את הרשימה ומתחילים מעמוד 1
+  onFilterChanged(query: TripQuery): void {
+    this.query = query;
+    this.trips.set([]);
+    this.hasMore.set(false);
+    this.loadPage(1);
+  }
+
+  // לחיצה על "טען עוד" - מביאים את העמוד הבא
+  loadMore(): void {
+    this.loadPage(this.currentPage + 1);
+  }
+
+  // מביאה עמוד אחד מהשרת ומוסיפה אותו לסוף הרשימה
+  private loadPage(page: number): void {
+    this.request?.unsubscribe();    // מבטלים בקשה קודמת שעוד לא הסתיימה
+    this.loading.set(true);
+    this.errorMessage.set('');
+
+    this.request = this.tripService.getTrips(page, this.pageSize, this.query).subscribe({
+      next: (result) => {
+        this.trips.update((trips) => [...trips, ...result.items]);
+        this.currentPage = page;
+        this.hasMore.set(page < result.totalPages);
         this.loading.set(false);
       },
-       // כישלון - השרת לא זמין או החזיר שגיאה
       error: () => {
         this.errorMessage.set('לא הצלחנו לטעון את הטיולים. נסו שוב מאוחר יותר.');
         this.loading.set(false);
@@ -32,4 +63,3 @@ export class AllTrips implements OnInit{
     });
   }
 }
-
