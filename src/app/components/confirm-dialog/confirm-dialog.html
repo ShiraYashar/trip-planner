@@ -1,0 +1,7 @@
+<div class="overlay">
+  <div class="dialog" role="dialog" aria-modal="true">
+    <p>{{ message() }}</p>
+    <button type="button" (click)="confirmed.emit()">אישור</button>
+    <button type="button" (click)="cancelled.emit()">ביטול</button>
+  </div>
+</div>

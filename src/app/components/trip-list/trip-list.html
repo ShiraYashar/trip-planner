@@ -1,6 +1,10 @@
 <div class="grid">
   @for (trip of trips(); track trip.id) {
-    <app-trip-card [trip]="trip" />
+      <app-trip-card
+        [trip]="trip"
+        [showAdminActions]="showAdminActions()"
+        (deleteClicked)="deleteClicked.emit($event)"
+      />
   } @empty {
     <p class="empty">לא נמצאו טיולים</p>
   }

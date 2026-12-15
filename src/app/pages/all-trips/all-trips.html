@@ -1,11 +1,18 @@
 <h2>All Trips</h2>
 
+@if (isAdmin()) {
+  <a routerLink="/home/add-trip">הוספת טיול</a>
+}
+
 <app-trip-filter (filterChanged)="onFilterChanged($event)" />
 
 <!-- הרשימה נשארת על המסך גם בזמן שטוענים עוד -->
 @if (trips().length > 0 || (!loading() && !errorMessage())) {
-  <app-trip-list [trips]="trips()" />
-}
+  <app-trip-list
+    [trips]="trips()"
+    [showAdminActions]="isAdmin()"
+    (deleteClicked)="tripToDelete.set($event)"
+  />}
 
 @if (errorMessage()) {
   <p>{{ errorMessage() }}</p>
@@ -15,4 +22,8 @@
   <p>טוען...</p>
 } @else if (hasMore()) {
   <button type="button" (click)="loadMore()">טען עוד</button>
+}
+
+@if (tripToDelete()) {
+  <app-confirm-dialog (confirmed)="deleteTrip()" (cancelled)="tripToDelete.set(null)" />
 }
