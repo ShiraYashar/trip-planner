@@ -1,10 +1,24 @@
 <h1>הטיולים שלי</h1>
 
-@if (loading()) {
-  <app-trip-skeleton />
-} @else if (errorMessage()) {
-  <p class="error">{{ errorMessage() }}</p>
-} @else {
-  <app-trip-list [trips]="trips()" />
+<app-trip-filter (filterChanged)="onFilterChanged($event)" />
+
+<div class="results">
+  <!-- הרשימה נשארת על המסך גם בזמן שטוענים עוד -->
+  @if (trips().length > 0 || (!loading() && !errorMessage())) {
+    <app-trip-list [trips]="trips()" />
+  }
+
+  @if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+  }
+
+  @if (loading()) {
+    <app-trip-skeleton />
+  } @else if (hasMore()) {
+    <button type="button" class="more" (click)="loadMore()">טען עוד</button>
+  }
+</div>
+
+@if (currentUser()) {
   <app-booking-history />
 }
