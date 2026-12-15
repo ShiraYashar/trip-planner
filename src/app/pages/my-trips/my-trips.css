@@ -1,3 +1,15 @@
 h1 {
   margin-bottom: 24px;
 }
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 36px;
+}
+
+.more {
+  align-self: center;
+  min-width: 200px;
+}
