@@ -1,0 +1,31 @@
+@if (topTrips().length > 0) {
+  <section class="popular">
+    <h2>הכי פופולריים עכשיו</h2>
+
+    <ol>
+      @for (trip of topTrips(); track trip.id; let i = $index) {
+        <li>
+          <a [routerLink]="['/home/trip-details', trip.id]">
+            <app-trip-image class="photo" aria-hidden="true" [src]="trip.imageUrl" [destination]="trip.destination" />
+            <span class="place">{{ i + 1 }}</span>
+            <span class="text">
+              <b>{{ trip.destination }}</b>
+              {{ trip.name }} · {{ trip.registeredCount }} נרשמו
+            </span>
+          </a>
+        </li>
+      }
+    </ol>
+
+    @if (destinations().length > 0) {
+      <div class="destinations">
+        <span>יעדים מבוקשים:</span>
+        @for (item of destinations(); track item.destination) {
+          <button type="button" class="ghost" (click)="destinationSelected.emit(item.destination)">
+            {{ item.destination }}
+          </button>
+        }
+      </div>
+    }
+  </section>
+}

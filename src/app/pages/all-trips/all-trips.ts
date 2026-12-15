@@ -8,10 +8,15 @@ import { TripFilter } from '../../components/trip-filter/trip-filter';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth-service';
 import { ConfirmDialog } from '../../components/confirm-dialog/confirm-dialog';
+import { TripsHero } from '../../components/trips-hero/trips-hero';
+import { PopularTrips } from '../../components/popular-trips/popular-trips';
+import { TripSkeleton } from '../../components/trip-skeleton/trip-skeleton';
 import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
-  imports: [RouterLink, TripList, TripFilter, ConfirmDialog],
+  imports: [
+    RouterLink, TripList, TripFilter, ConfirmDialog, TripsHero, PopularTrips, TripSkeleton,
+  ],
   selector: 'app-all-trips',
   styleUrl: './all-trips.css',
   templateUrl: './all-trips.html',
@@ -27,7 +32,7 @@ export class AllTrips implements OnInit {
 
   tripToDelete = signal<Trip | null>(null);   // הטיול שמחכה לאישור מחיקה (null = החלון סגור)
 
-  private readonly pageSize = 5;    // כמה טיולים מביאים בכל פעם
+  private readonly pageSize = 6;    // כמה טיולים מביאים בכל פעם
   private currentPage = 1;          // העמוד האחרון שנטען
   private query?: TripQuery;        // הסינון הנוכחי (ריק = בלי סינון)
   private request?: Subscription;   // הבקשה האחרונה לשרת
@@ -37,8 +42,7 @@ export class AllTrips implements OnInit {
     this.loadPage(1);
   }
 
-  // הסינון השתנה - מנקים את הרשימה ומתחילים מעמוד 1
-    // הסינון השתנה - שומרים אותו ומביאים טיולים מחדש
+  // הסינון השתנה - שומרים אותו ומביאים טיולים מחדש
   onFilterChanged(query: TripQuery): void {
     this.query = query;
     this.reload();

@@ -1,7 +1,12 @@
 <div class="overlay">
-  <div class="dialog" role="dialog" aria-modal="true">
-    <p>{{ message() }}</p>
-    <button type="button" (click)="confirmed.emit()">אישור</button>
-    <button type="button" (click)="cancelled.emit()">ביטול</button>
+  <div class="dialog" role="dialog" aria-modal="true" [attr.aria-label]="message()">
+    <h2>{{ message() }}</h2>
+    @if (details()) {
+      <p>{{ details() }}</p>
+    }
+    <div class="actions">
+      <button type="button" (click)="confirmed.emit()">אישור</button>
+      <button type="button" class="ghost" (click)="cancelled.emit()">ביטול</button>
+    </div>
   </div>
 </div>

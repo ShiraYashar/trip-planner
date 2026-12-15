@@ -1,0 +1,97 @@
+.popular {
+  margin-top: 64px;
+}
+
+/* קיר תמונות: עד 3 בשורה, והשורה תמיד מתמלאת עד הסוף */
+ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  flex: 1 1 300px;
+  height: 290px;
+}
+
+/* המקום הראשון מקבל תמונה רחבה יותר */
+li:first-child {
+  flex-grow: 4;
+}
+
+a {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 100%;
+  padding: 20px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  color: white;
+  text-decoration: none;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.7s;
+}
+
+a:hover .photo {
+  transform: scale(1.06);
+}
+
+a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(10 28 38 / 0.85), transparent 65%);
+}
+
+.text,
+.place {
+  position: relative;
+  z-index: 1;
+}
+
+.text {
+  order: -1;
+}
+
+b {
+  display: block;
+  font-family: var(--display);
+  font-size: 54px;
+  line-height: 0.95;
+}
+
+.place {
+  color: var(--sun);
+  font-family: var(--display);
+  font-size: 104px;
+  font-weight: 700;
+  line-height: 0.75;
+}
+
+.destinations {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.destinations button {
+  padding: 5px 16px;
+  background: var(--surface);
+}
+
+@media (max-width: 760px) {
+  li {
+    height: 210px;
+  }
+}

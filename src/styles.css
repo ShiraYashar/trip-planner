@@ -1,1 +1,240 @@
-/* You can add global styles to this file, and also import other style files */
+/* העיצוב המשותף לכל האתר: צבעים, פונטים, כפתורים, שדות וכרטיסי טיסה */
+
+:root {
+  --ink: #12303f;        /* טקסט וכותרת עליונה */
+  --muted: #4f6873;      /* טקסט משני */
+  --paper: #f7f9f9;      /* רקע האתר */
+  --surface: #ffffff;    /* רקע של כרטיסים */
+  --line: #cfdfe1;       /* קווי הפרדה */
+  --sea: #0c747e;        /* קישורים וגרפים */
+  --sea-soft: #d8eeee;
+  --coral: #d13a49;      /* כפתור ראשי */
+  --coral-dark: #ad2a38;
+  --sun: #ffc233;        /* הדגשות */
+  --danger: #b3261e;
+
+  --display: 'Karantina', 'Rubik', Arial, sans-serif;
+  --radius: 14px;
+  --shadow: 0 10px 30px rgb(18 48 63 / 0.12);
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: clip;       /* בגלל התמונות ברוחב מלא (.bleed) */
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Rubik', Arial, sans-serif;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(44px, 7vw, 76px);
+}
+
+h2 {
+  font-size: 42px;
+}
+
+h3 {
+  font-size: 30px;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--sea);
+}
+
+:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
+}
+
+/* ---------- כפתורים ---------- */
+button,
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border: 2px solid var(--coral);
+  border-radius: 999px;
+  background: var(--coral);
+  color: white;
+  font: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+button:hover:not(:disabled),
+.btn:hover {
+  background: var(--coral-dark);
+  border-color: var(--coral-dark);
+  transform: translateY(-2px);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* כפתור משני - מסגרת בלבד */
+button.ghost,
+.btn.ghost {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+button.ghost:hover:not(:disabled),
+.btn.ghost:hover {
+  background: var(--sea-soft);
+  border-color: var(--sea);
+}
+
+/* ---------- טפסים ---------- */
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--sea);
+  outline: 3px solid var(--sea-soft);
+}
+
+input.ng-touched.ng-invalid {
+  border-color: var(--danger);
+}
+
+.error,
+.field-error {
+  color: var(--danger);
+  font-size: 14px;
+}
+
+/* ---------- כרטיס טיסה: קו מקווקו ושני חצאי עיגול בצדדים ---------- */
+.ticket {
+  --notch: 11px;
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--radius);
+  mask: radial-gradient(circle var(--notch) at 0 var(--cut), transparent 98%, black) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% var(--cut), transparent 98%, black) right / 51% 100% no-repeat;
+}
+
+/* ---------- תמונה ברוחב כל המסך, צמודה לכותרת העליונה ---------- */
+.bleed {
+  margin: -28px calc(50% - 50vw) 0;
+}
+
+/* ---------- דפי התחברות והרשמה: תמונה על כל המסך וכרטיס מעליה ---------- */
+.auth {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  padding: 32px clamp(16px, 5vw, 72px);
+}
+
+.auth app-trip-image {
+  position: absolute;
+  inset: 0;
+}
+
+.form-card {
+  position: relative;
+  align-self: center;
+  justify-self: start;
+  width: min(100%, 430px);
+  padding: 36px 32px;
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: 0 24px 60px rgb(10 28 38 / 0.35);
+  animation: rise 0.6s both;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-card h1 {
+  font-size: 60px;
+}
+
+.form-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ---------- תנועה ---------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@media (max-width: 760px) {
+  .auth {
+    padding-block: 24px;
+  }
+
+  .form-card {
+    padding: 28px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+    transition: none !important;
+  }
+}

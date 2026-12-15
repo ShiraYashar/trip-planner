@@ -1,30 +1,49 @@
-<div class="booking">
-  @if (!currentUser()) {
-    <!-- אורח -->
-    <button (click)="goToLogin()">התחבר כדי להירשם</button>
-
-  } @else if (myBooking(); as booking) {
-    <!-- מחובר ורשום -->
-    <p class="registered">✔ את/ה רשום/ה לטיול ({{ booking.people }} אנשים)</p>
+@if (myBooking(); as booking) {
+  <!-- מחובר ורשום - כרטיס טיסה -->
+  <div class="booking ticket pass">
+    <div class="pass-top">
+      <small>כרטיס עלייה לטיול</small>
+      <h2>{{ booking.destination }}</h2>
+      <p>{{ currentUser()?.fullName }}</p>
+    </div>
+    <dl>
+      <div><dt>תאריך</dt><dd>{{ booking.tripDate | date: 'd.M.yyyy' }}</dd></div>
+      <div><dt>אנשים</dt><dd>{{ booking.people }}</dd></div>
+      <div><dt>סך הכול</dt><dd>{{ booking.people * price() }} ₪</dd></div>
+    </dl>
     @if (booking.canCancel) {
-      <button class="cancel" (click)="cancel()" [disabled]="saving()">בטל הרשמה</button>
+      <button class="ghost" (click)="cancel()" [disabled]="saving()">בטל הרשמה</button>
     } @else {
       <p class="note">לא ניתן לבטל פחות מ-3 ימים לפני הטיול</p>
     }
-
-  } @else {
-    <!-- מחובר ולא רשום -->
-    <label>
-      מספר אנשים
-      <input type="number" min="1" max="10" [formControl]="people" />
-    </label>
-    @if (people.touched && people.invalid) {
-      <p class="field-error">יש להזין מספר בין 1 ל-10</p>
+    @if (errorMessage()) {
+      <p class="error">{{ errorMessage() }}</p>
     }
-    <button (click)="book()" [disabled]="saving()">הרשם</button>
-  }
+  </div>
+} @else {
+  <div class="booking panel">
+    <h2>שומרים לך מקום?</h2>
 
-  @if (errorMessage()) {
-    <p class="error">{{ errorMessage() }}</p>
-  }
-</div>
+    @if (!currentUser()) {
+      <!-- אורח -->
+      <button (click)="goToLogin()">התחבר כדי להירשם</button>
+    } @else {
+      <!-- מחובר ולא רשום -->
+      <label>
+        מספר אנשים
+        <input type="number" min="1" max="10" [formControl]="people" />
+      </label>
+      @if (people.touched && people.invalid) {
+        <p class="field-error">יש להזין מספר בין 1 ל-10</p>
+      }
+      @if (people.valid) {
+        <p class="total">סך הכול <strong>{{ people.value * price() }} ₪</strong></p>
+      }
+      <button (click)="book()" [disabled]="saving()">הרשם</button>
+    }
+
+    @if (errorMessage()) {
+      <p class="error">{{ errorMessage() }}</p>
+    }
+  </div>
+}

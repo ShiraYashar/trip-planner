@@ -39,6 +39,12 @@ export class TripFilter {
     this.filterChanged.emit(this.filterForm.getRawValue());
   }
 
+  // סינון לפי יעד שנבחר מחוץ לטופס (לחיצה על יעד מבוקש)
+  selectDestination(destination: string): void {
+    this.filterForm.reset({ destination });
+    this.onSubmit();
+  }
+
   // לחיצה על "נקה" - מחזירה את הטופס להתחלה ומודיעה לדף
   clear(): void {
     this.filterForm.reset();

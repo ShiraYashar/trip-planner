@@ -1,0 +1,19 @@
+@if (errorMessage()) {
+  <p class="error">{{ errorMessage() }}</p>
+} @else if (bookings().length > 0) {
+  <h2>יומן ההרשמות שלי</h2>
+  <ol>
+    @for (booking of bookings(); track booking.id) {
+      <li [class.cancelled]="booking.status === 'Cancelled'">
+        <time>{{ booking.createdAt | date: 'd.M.yyyy' }}</time>
+        <span class="trip">
+          <a [routerLink]="['/home/trip-details', booking.tripId]">{{ booking.destination }}</a>
+          {{ booking.tripName }}
+        </span>
+        <span>{{ booking.people === 1 ? 'אדם אחד' : booking.people + ' אנשים' }}</span>
+        <span>{{ booking.totalPrice }} ₪</span>
+        <span class="status">{{ booking.status === 'Cancelled' ? 'בוטל' : 'רשום' }}</span>
+      </li>
+    }
+  </ol>
+}

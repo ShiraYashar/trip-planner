@@ -1,0 +1,54 @@
+<section class="hero bleed">
+  <!-- התמונות מונחות זו על זו, ורק של הטיול שנבחר גלויה -->
+  @for (trip of upcoming(); track trip.id) {
+    <app-trip-image
+      class="photo"
+      aria-hidden="true"
+      [class.shown]="trip.id === current()?.id"
+      [src]="trip.imageUrl"
+      [destination]="trip.destination"
+    />
+  } @empty {
+    <app-trip-image class="photo shown" aria-hidden="true" src="images/login.jpg" destination="כנף מטוס" />
+  }
+
+  <div class="inner">
+    <div class="text">
+      <h1>לאן נוסעים הפעם?</h1>
+      @if (availableCount() > 0) {
+        <p>{{ availableCount() }} טיולים מחכים לכם עם מקום פנוי</p>
+      }
+
+      @if (upcoming().length > 1) {
+        <div class="picker" role="group" aria-label="הטיולים הקרובים">
+          @for (trip of upcoming(); track trip.id) {
+            <button
+              type="button"
+              [class.active]="trip.id === current()?.id"
+              [attr.aria-pressed]="trip.id === current()?.id"
+              (click)="selected.set(trip)"
+            >
+              {{ trip.destination }}
+            </button>
+          }
+        </div>
+      }
+    </div>
+
+    @if (current(); as trip) {
+      <a class="ticket" [routerLink]="['/home/trip-details', trip.id]">
+        <span class="days">
+          @switch (daysLeft()) {
+            @case (0) { <strong>היום</strong> }
+            @case (1) { <strong>מחר</strong> }
+            @default { <strong>{{ daysLeft() }}</strong> ימים להמראה }
+          }
+        </span>
+        <span class="trip">
+          <b>{{ trip.destination }}</b>
+          {{ trip.date | date: 'd.M.yyyy' }} · {{ trip.price }} ₪
+        </span>
+      </a>
+    }
+  </div>
+</section>

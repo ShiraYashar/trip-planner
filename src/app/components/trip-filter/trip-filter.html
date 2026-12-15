@@ -1,5 +1,5 @@
 <form class="filter" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
-  <label>יעד <input type="text" formControlName="destination" /></label>
+  <label class="wide">יעד <input type="text" placeholder="לאן בא לך?" formControlName="destination" /></label>
   <label>מתאריך <input type="date" formControlName="fromDate" /></label>
   <label>עד תאריך <input type="date" formControlName="toDate" /></label>
   <label>ממחיר <input type="number" min="0" formControlName="minPrice" /></label>
@@ -22,7 +22,7 @@
   </label>
 
   <button type="submit">סנן</button>
-  <button type="button" (click)="clear()">נקה</button>
+  <button type="button" class="ghost" (click)="clear()">נקה</button>
 
   @if (filterForm.errors?.['priceRange']) {
     <p class="error">מחיר המינימום גדול ממחיר המקסימום</p>

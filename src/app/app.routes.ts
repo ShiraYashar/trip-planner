@@ -6,6 +6,7 @@ import { TripForm } from './pages/trip-form/trip-form';
 import { NotFound } from './pages/not-found/not-found';
 import { MyTrips } from './pages/my-trips/my-trips';
 import { Login } from './pages/login/login';
+import { Reports } from './pages/reports/reports';
 import { Register } from './pages/register/register';
 
 export const routes: Routes = [
@@ -21,6 +22,7 @@ export const routes: Routes = [
             { path: 'my-trips', component: MyTrips },
             { path: 'add-trip', component: TripForm },
             { path: 'edit-trip/:id', component: TripForm },
+            { path: 'reports', component: Reports },
         ],
     },
     { path: 'login', component: Login },

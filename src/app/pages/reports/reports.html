@@ -1,0 +1,41 @@
+<h1>דוחות</h1>
+
+@if (!isAdmin()) {
+  <p>הדף מיועד ל-Admin בלבד</p>
+} @else if (loading()) {
+  <p role="status">טוען...</p>
+} @else if (errorMessage()) {
+  <p class="error">{{ errorMessage() }}</p>
+} @else {
+  <dl class="totals">
+    <div><dt>אנשים רשומים לטיולים</dt><dd>{{ totalPeople() }}</dd></div>
+    <div><dt>טיולים עם מקום פנוי</dt><dd>{{ availableCount() }}</dd></div>
+    <div><dt>משתמשים בלי הרשמה</dt><dd>{{ inactiveUsers().length }}</dd></div>
+  </dl>
+
+  <div class="charts">
+    <section>
+      <h2>נרשמים לפי יעד</h2>
+      <app-bar-chart [items]="destinations()" />
+    </section>
+
+    <section>
+      <h2>5 הטיולים המובילים</h2>
+      <app-bar-chart [items]="topTrips()" />
+    </section>
+  </div>
+
+  <section>
+    <h2>עוד לא נרשמו לאף טיול</h2>
+    <ul class="users">
+      @for (user of inactiveUsers(); track user.id) {
+        <li>
+          <b>{{ user.fullName }}</b>
+          <span>{{ user.name }}</span>
+        </li>
+      } @empty {
+        <li>כל המשתמשים רשומים לטיול</li>
+      }
+    </ul>
+  </section>
+}

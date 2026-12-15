@@ -1,0 +1,13 @@
+<ul>
+  @for (item of items(); track $index) {
+    <li>
+      <span class="label">{{ item.label }}</span>
+      <span class="track">
+        <span class="bar" [style.width.%]="percent(item.value)"></span>
+        <span class="value">{{ item.value }}</span>
+      </span>
+    </li>
+  } @empty {
+    <li>אין עדיין נתונים</li>
+  }
+</ul>
