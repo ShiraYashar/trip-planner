@@ -1,9 +1,18 @@
 <h2>My Trips</h2>
 
+<app-trip-filter (filterChanged)="onFilterChanged($event)" />
+
+<!-- הרשימה נשארת על המסך גם בזמן שטוענים עוד -->
+@if (trips().length > 0 || (!loading() && !errorMessage())) {
+  <app-trip-list [trips]="trips()" />
+}
+
+@if (errorMessage()) {
+  <p>{{ errorMessage() }}</p>
+}
+
 @if (loading()) {
   <p>טוען...</p>
-} @else if (errorMessage()) {
-  <p>{{ errorMessage() }}</p>
-} @else {
-  <app-trip-list [trips]="trips()" />
+} @else if (hasMore()) {
+  <button type="button" (click)="loadMore()">טען עוד</button>
 }
