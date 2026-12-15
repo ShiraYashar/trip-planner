@@ -1,5 +1,4 @@
-import { Component, input } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, input, output } from '@angular/core';import { RouterLink } from '@angular/router';
 import { Trip } from '../../models/trip';
 
 @Component({
@@ -10,4 +9,6 @@ import { Trip } from '../../models/trip';
 })
 export class TripCard {
   trip = input.required<Trip>();
+  showAdminActions = input(false);   // האם להציג כפתורי Admin
+  deleteClicked = output<Trip>();    // מודיע שלחצו "מחיקה" על הטיול
 }

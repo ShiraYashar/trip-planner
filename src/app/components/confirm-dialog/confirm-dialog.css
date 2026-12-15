@@ -1,0 +1,22 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.dialog {
+  direction: rtl;
+  padding: 24px;
+  background-color: white;
+  border-radius: 10px;
+  text-align: center;
+}
+
+button {
+  margin: 0 6px;
+  padding: 8px 16px;
+}

@@ -10,5 +10,17 @@
     <p class="destination">{{ trip().destination }}</p>
 
     <a [routerLink]="['/home/trip-details', trip().id]" class="view-button">צפייה</a>
+    @if (showAdminActions()) {
+      <button
+        type="button"
+        [routerLink]="['/home/edit-trip', trip().id]"
+        [disabled]="trip().registeredCount > 0">עריכה
+      </button>
+      <button
+        type="button"
+        (click)="deleteClicked.emit(trip())"
+        [disabled]="trip().registeredCount > 0">מחיקה
+      </button>
+    }
   </div>
 </div>

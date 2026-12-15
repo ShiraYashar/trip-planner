@@ -5,20 +5,27 @@ import { Trip } from '../../models/trip';
 import { TripQuery } from '../../models/trip-query';
 import { TripList } from '../../components/trip-list/trip-list';
 import { TripFilter } from '../../components/trip-filter/trip-filter';
+import { RouterLink } from '@angular/router';
+import { AuthService } from '../../services/auth-service';
+import { ConfirmDialog } from '../../components/confirm-dialog/confirm-dialog';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
-  imports: [TripList, TripFilter],
+  imports: [RouterLink, TripList, TripFilter, ConfirmDialog],
   selector: 'app-all-trips',
   styleUrl: './all-trips.css',
   templateUrl: './all-trips.html',
 })
 export class AllTrips implements OnInit {
   private tripService = inject(TripService);
+  isAdmin = inject(AuthService).isAdmin;   // האם להציג פעולות של Admin
 
   trips = signal<Trip[]>([]);       // רשימת הטיולים שמוצגים
   loading = signal(true);           // האם עדיין טוענים מהשרת
   errorMessage = signal('');        // הודעת שגיאה (ריק = אין שגיאה)
   hasMore = signal(false);          // האם יש בשרת עוד טיולים להציג
+
+  tripToDelete = signal<Trip | null>(null);   // הטיול שמחכה לאישור מחיקה (null = החלון סגור)
 
   private readonly pageSize = 5;    // כמה טיולים מביאים בכל פעם
   private currentPage = 1;          // העמוד האחרון שנטען
@@ -31,8 +38,31 @@ export class AllTrips implements OnInit {
   }
 
   // הסינון השתנה - מנקים את הרשימה ומתחילים מעמוד 1
+    // הסינון השתנה - שומרים אותו ומביאים טיולים מחדש
   onFilterChanged(query: TripQuery): void {
     this.query = query;
+    this.reload();
+  }
+
+  // אישרו את המחיקה בחלון
+  deleteTrip(): void {
+    const trip = this.tripToDelete();
+    if (!trip) return;
+    this.tripToDelete.set(null);    // סוגרים את החלון
+
+    this.tripService.deleteTrip(trip.id).subscribe({
+      next: () => this.reload(),
+      error: (err: HttpErrorResponse) => {
+        // השרת מחזיר הודעה בעברית - מציגים אותה אם יש
+        this.errorMessage.set(
+          typeof err.error === 'string' ? err.error : 'המחיקה נכשלה. נסו שוב מאוחר יותר.'
+        );
+      },
+    });
+  }
+
+  // מנקה את הרשימה ומתחילה מעמוד 1
+  private reload(): void {
     this.trips.set([]);
     this.hasMore.set(false);
     this.loadPage(1);
