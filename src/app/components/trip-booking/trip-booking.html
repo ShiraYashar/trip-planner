@@ -1,0 +1,30 @@
+<div class="booking">
+  @if (!currentUser()) {
+    <!-- אורח -->
+    <button (click)="goToLogin()">התחבר כדי להירשם</button>
+
+  } @else if (myBooking(); as booking) {
+    <!-- מחובר ורשום -->
+    <p class="registered">✔ את/ה רשום/ה לטיול ({{ booking.people }} אנשים)</p>
+    @if (booking.canCancel) {
+      <button class="cancel" (click)="cancel()" [disabled]="saving()">בטל הרשמה</button>
+    } @else {
+      <p class="note">לא ניתן לבטל פחות מ-3 ימים לפני הטיול</p>
+    }
+
+  } @else {
+    <!-- מחובר ולא רשום -->
+    <label>
+      מספר אנשים
+      <input type="number" min="1" max="10" [formControl]="people" />
+    </label>
+    @if (people.touched && people.invalid) {
+      <p class="field-error">יש להזין מספר בין 1 ל-10</p>
+    }
+    <button (click)="book()" [disabled]="saving()">הרשם</button>
+  }
+
+  @if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+  }
+</div>

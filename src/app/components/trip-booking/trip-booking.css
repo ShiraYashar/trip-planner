@@ -1,0 +1,58 @@
+.booking {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 300px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+input {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+button {
+  padding: 10px;
+  background-color: #1e40af;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+button.cancel {
+  background-color: #c62828;
+}
+
+.registered {
+  color: #2e7d32;
+  font-weight: bold;
+  margin: 0;
+}
+
+.note,
+.field-error,
+.error {
+  margin: 0;
+  font-size: 14px;
+}
+
+.field-error,
+.error {
+  color: #c62828;
+}

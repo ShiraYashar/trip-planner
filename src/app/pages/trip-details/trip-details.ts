@@ -4,9 +4,10 @@ import { RouterLink } from '@angular/router';
 import { TripService } from '../../services/trip-service';
 import { Trip } from '../../models/trip';
 import { HttpErrorResponse } from '@angular/common/http';
+import { TripBooking } from '../../components/trip-booking/trip-booking';
 
 @Component({
-  imports: [DatePipe, RouterLink],
+imports: [DatePipe, RouterLink, TripBooking],
   selector: 'app-trip-details',
   styleUrl: './trip-details.css',
   templateUrl: './trip-details.html',
@@ -21,6 +22,11 @@ export class TripDetails implements OnInit{
 
   // רץ פעם אחת כשהדף נפתח
   ngOnInit(): void {
+    this.loadTrip();
+  }
+
+  // מביאה את הטיול מהשרת (נקראת גם אחרי הרשמה/ביטול - כדי לעדכן את מספר הנרשמים)
+  loadTrip(): void {
     this.tripService.getTripById(Number(this.id())).subscribe({
       // הצלחה - השרת החזיר את הטיול
       next: (trip) => {
