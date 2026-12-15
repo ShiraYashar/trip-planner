@@ -4,7 +4,14 @@
   <nav class="nav">
     <a routerLink="all-trips" routerLinkActive="active">All Trips</a>
 
-    <!-- כאן השותפה תוסיף: שם המשתמש, My Trips, Logout / התחברות והרשמה -->
+    @if (authService.currentUser(); as user) {
+    <a routerLink="my-trips" routerLinkActive="active">My Trips</a>
+    <span class="user-name">שלום, {{ user.fullName }}</span>
+    <button class="logout" (click)="logout()">Logout</button>
+    } @else {
+    <a routerLink="/login">התחברות</a>
+    <a routerLink="/register">הרשמה</a>
+    }
   </nav>
 </header>
 

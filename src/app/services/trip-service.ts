@@ -27,6 +27,16 @@ export class TripService {
   getTripById(id: number): Observable<Trip> {
     return this.http.get<Trip>(`${this.baseUrl}/${id}`);
   }
+    // GET /trips?bookedByUserId=3&page=1&pageSize=6 - הטיולים שהמשתמש המחובר רשום אליהם
+  getMyTrips(page: number, pageSize: number): Observable<TripPage> {
+    const userId = this.authService.currentUser()?.id ?? 0;
+    const params = new HttpParams()
+      .set('bookedByUserId', userId)
+      .set('page', page)
+      .set('pageSize', pageSize);
+
+    return this.http.get<TripPage>(this.baseUrl, { params });
+  }
 
   // POST /trips?userId=1 - הוספת טיול חדש (Admin בלבד)
   addTrip(trip: TripInput): Observable<Trip> {

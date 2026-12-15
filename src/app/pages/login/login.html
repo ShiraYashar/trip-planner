@@ -1,1 +1,32 @@
-<p>login works!</p>
+<div class="form-card">
+  <h2>התחברות</h2>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <label>
+      שם משתמש
+      <input type="text" formControlName="name" />
+    </label>
+    @if (loginForm.controls.name.touched && loginForm.controls.name.invalid) {
+      <p class="field-error">שדה חובה</p>
+    }
+
+    <label>
+      סיסמה
+      <input type="password" formControlName="password" />
+    </label>
+    @if (loginForm.controls.password.touched && loginForm.controls.password.invalid) {
+      <p class="field-error">שדה חובה</p>
+    }
+
+    @if (errorMessage()) {
+      <p class="error">{{ errorMessage() }}</p>
+    }
+
+    <button type="submit">התחבר</button>
+  </form>
+
+  <p class="switch">
+    אין לך חשבון? <a routerLink="/register" [queryParams]="{ returnUrl: returnUrl() }">להרשמה</a>
+  </p>
+  <a routerLink="/home/all-trips" class="back">חזרה לטיולים</a>
+</div>
