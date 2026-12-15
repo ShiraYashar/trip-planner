@@ -1,32 +1,36 @@
-<div class="form-card">
-  <h2>התחברות</h2>
+<div class="auth">
+  <app-trip-image src="images/login.jpg" destination="כנף מטוס מעל העננים" />
 
-  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
-    <label>
-      שם משתמש
-      <input type="text" formControlName="name" />
-    </label>
-    @if (loginForm.controls.name.touched && loginForm.controls.name.invalid) {
-      <p class="field-error">שדה חובה</p>
-    }
+  <div class="form-card">
+    <h1>התחברות</h1>
 
-    <label>
-      סיסמה
-      <input type="password" formControlName="password" />
-    </label>
-    @if (loginForm.controls.password.touched && loginForm.controls.password.invalid) {
-      <p class="field-error">שדה חובה</p>
-    }
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <label>
+        שם משתמש
+        <input type="text" formControlName="name" />
+      </label>
+      @if (loginForm.controls.name.touched && loginForm.controls.name.invalid) {
+        <p class="field-error">שדה חובה</p>
+      }
 
-    @if (errorMessage()) {
-      <p class="error">{{ errorMessage() }}</p>
-    }
+      <label>
+        סיסמה
+        <input type="password" formControlName="password" />
+      </label>
+      @if (loginForm.controls.password.touched && loginForm.controls.password.invalid) {
+        <p class="field-error">שדה חובה</p>
+      }
 
-    <button type="submit">התחבר</button>
-  </form>
+      @if (errorMessage()) {
+        <p class="error">{{ errorMessage() }}</p>
+      }
 
-  <p class="switch">
-    אין לך חשבון? <a routerLink="/register" [queryParams]="{ returnUrl: returnUrl() }">להרשמה</a>
-  </p>
-  <a routerLink="/home/all-trips" class="back">חזרה לטיולים</a>
+      <button type="submit">התחבר</button>
+    </form>
+
+    <p class="switch">
+      אין לך חשבון? <a routerLink="/register" [queryParams]="{ returnUrl: returnUrl() }">להרשמה</a>
+    </p>
+    <a routerLink="/home/all-trips" class="back">חזרה לטיולים</a>
+  </div>
 </div>

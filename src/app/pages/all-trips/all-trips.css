@@ -1,0 +1,29 @@
+/* הסינון יושב על קצה התמונה */
+.filter {
+  position: relative;
+  z-index: 2;
+  display: block;
+  margin-top: -64px;
+}
+
+.title {
+  scroll-margin-top: 84px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 72px 0 24px;
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-height: calc(100vh - 210px);   /* כדי שהגלילה אחרי סינון תגיע עד הכותרת */
+}
+
+.more {
+  align-self: center;
+  min-width: 200px;
+}

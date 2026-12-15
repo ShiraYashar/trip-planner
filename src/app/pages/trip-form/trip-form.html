@@ -6,49 +6,73 @@
   <p class="error">{{ loadError() }}</p>
   <a routerLink="/home/all-trips">חזרה לטיולים</a>
 } @else {
-  <h2>{{ id() ? 'עריכת טיול' : 'הוספת טיול' }}</h2>
+  <h1>{{ id() ? 'עריכת טיול' : 'הוספת טיול' }}</h1>
 
-  <form [formGroup]="tripForm" (ngSubmit)="onSubmit()">
-    <label>שם הטיול <input type="text" formControlName="name" /></label>
-    @if (tripForm.controls.name.touched && tripForm.controls.name.invalid) {
-      <p class="error">שדה חובה, עד 100 תווים</p>
-    }
+  <div class="layout">
+    <form [formGroup]="tripForm" (ngSubmit)="onSubmit()">
+      <div>
+        <label>שם הטיול <input type="text" formControlName="name" /></label>
+        @if (tripForm.controls.name.touched && tripForm.controls.name.invalid) {
+          <p class="error">שדה חובה, עד 100 תווים</p>
+        }
+      </div>
 
-    <label>יעד <input type="text" formControlName="destination" /></label>
-    @if (tripForm.controls.destination.touched && tripForm.controls.destination.invalid) {
-      <p class="error">שדה חובה, עד 100 תווים</p>
-    }
+      <div>
+        <label>יעד <input type="text" formControlName="destination" /></label>
+        @if (tripForm.controls.destination.touched && tripForm.controls.destination.invalid) {
+          <p class="error">שדה חובה, עד 100 תווים</p>
+        }
+      </div>
 
-    <label>תאריך <input type="date" formControlName="date" /></label>
-    @if (tripForm.controls.date.touched && tripForm.controls.date.invalid) {
-      <p class="error">יש לבחור תאריך שעוד לא עבר</p>
-    }
+      <div>
+        <label>תאריך <input type="date" formControlName="date" /></label>
+        @if (tripForm.controls.date.touched && tripForm.controls.date.invalid) {
+          <p class="error">יש לבחור תאריך שעוד לא עבר</p>
+        }
+      </div>
 
-    <label>מחיר <input type="number" step="any" formControlName="price" /></label>
-    @if (tripForm.controls.price.touched && tripForm.controls.price.invalid) {
-      <p class="error">יש להזין מחיר בין 0.01 ל-100,000</p>
-    }
+      <div>
+        <label>מחיר <input type="number" step="any" formControlName="price" /></label>
+        @if (tripForm.controls.price.touched && tripForm.controls.price.invalid) {
+          <p class="error">יש להזין מחיר בין 0.01 ל-100,000</p>
+        }
+      </div>
 
-    <label>מספר מקומות <input type="number" formControlName="maxPeople" /></label>
-    @if (tripForm.controls.maxPeople.touched && tripForm.controls.maxPeople.invalid) {
-      <p class="error">יש להזין מספר שלם בין 1 ל-1000</p>
-    }
+      <div>
+        <label>מספר מקומות <input type="number" formControlName="maxPeople" /></label>
+        @if (tripForm.controls.maxPeople.touched && tripForm.controls.maxPeople.invalid) {
+          <p class="error">יש להזין מספר שלם בין 1 ל-1000</p>
+        }
+      </div>
 
-    <label>תיאור <textarea rows="4" formControlName="description"></textarea></label>
-    @if (tripForm.controls.description.invalid) {
-      <p class="error">עד 1000 תווים</p>
-    }
+      <div class="wide">
+        <label>תיאור <textarea rows="4" formControlName="description"></textarea></label>
+        @if (tripForm.controls.description.invalid) {
+          <p class="error">עד 1000 תווים</p>
+        }
+      </div>
 
-    <label>כתובת תמונה <input type="text" formControlName="imageUrl" /></label>
-    @if (tripForm.controls.imageUrl.invalid) {
-      <p class="error">עד 300 תווים</p>
-    }
+      <div class="wide">
+        <label>כתובת תמונה <input type="text" formControlName="imageUrl" /></label>
+        @if (tripForm.controls.imageUrl.invalid) {
+          <p class="error">עד 300 תווים</p>
+        }
+      </div>
 
-    @if (errorMessage()) {
-      <p class="error">{{ errorMessage() }}</p>
-    }
+      @if (errorMessage()) {
+        <p class="error wide">{{ errorMessage() }}</p>
+      }
 
-    <button type="submit" [disabled]="saving()">שמור</button>
-    <a routerLink="/home/all-trips">ביטול</a>
-  </form>
+      <div class="actions">
+        <button type="submit" [disabled]="saving()">שמור</button>
+        <a routerLink="/home/all-trips" class="btn ghost">ביטול</a>
+      </div>
+    </form>
+
+    <!-- inert - הכרטיס לתצוגה בלבד, אי אפשר ללחוץ עליו -->
+    <div class="preview" inert>
+      <p>כך הטיול ייראה באתר</p>
+      <app-trip-card [trip]="preview()" />
+    </div>
+  </div>
 }

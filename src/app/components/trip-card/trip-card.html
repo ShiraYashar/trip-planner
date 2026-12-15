@@ -1,26 +1,49 @@
-<div class="card">
-  @if (trip().imageUrl) {
-    <img [src]="trip().imageUrl" [alt]="trip().name" class="image" />
-  } @else {
-    <div class="image no-image">אין תמונה</div>
+<article class="card" [class.past]="isPast()">
+  <div class="photo">
+    <app-trip-image class="image" [src]="trip().imageUrl" [destination]="trip().destination" />
+    @if (badge()) {
+      <span class="badge">{{ badge() }}</span>
+    }
+    <h3>{{ trip().destination }}</h3>
+  </div>
+
+  <div class="line">
+    <span class="name">{{ trip().name }}</span>
+    <strong>{{ trip().price }} ₪</strong>
+  </div>
+
+  <div class="line">
+    <span>{{ trip().date | date: 'd.M.yyyy' }}</span>
+    <!-- הקישור נמתח על כל הכרטיס, כך שאפשר ללחוץ בכל מקום -->
+    <a [routerLink]="['/home/trip-details', trip().id]">לפרטי הטיול ←</a>
+  </div>
+
+  @if (trip().tags.length > 0) {
+    <ul class="tags">
+      @for (tag of trip().tags; track tag) {
+        <li>{{ tag }}</li>
+      }
+    </ul>
   }
 
-  <div class="body">
-    <h3 class="name">{{ trip().name }}</h3>
-    <p class="destination">{{ trip().destination }}</p>
-
-    <a [routerLink]="['/home/trip-details', trip().id]" class="view-button">צפייה</a>
-    @if (showAdminActions()) {
+  @if (showAdminActions()) {
+    <div class="actions">
       <button
         type="button"
+        class="ghost"
         [routerLink]="['/home/edit-trip', trip().id]"
-        [disabled]="trip().registeredCount > 0">עריכה
+        [disabled]="trip().registeredCount > 0"
+      >
+        עריכה
       </button>
       <button
         type="button"
+        class="ghost"
         (click)="deleteClicked.emit(trip())"
-        [disabled]="trip().registeredCount > 0">מחיקה
+        [disabled]="trip().registeredCount > 0"
+      >
+        מחיקה
       </button>
-    }
-  </div>
-</div>
+    </div>
+  }
+</article>

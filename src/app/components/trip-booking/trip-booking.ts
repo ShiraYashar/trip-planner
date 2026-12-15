@@ -1,3 +1,4 @@
+import { DatePipe } from '@angular/common';
 import { Component, inject, input, OnInit, output, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -8,7 +9,7 @@ import { Booking } from '../../models/booking';
 
 // אזור ההרשמה לטיול - יושב בתוך דף פרטי הטיול
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [DatePipe, ReactiveFormsModule],
   selector: 'app-trip-booking',
   styleUrl: './trip-booking.css',
   templateUrl: './trip-booking.html',
@@ -19,6 +20,7 @@ export class TripBooking implements OnInit {
   private router = inject(Router);
 
   tripId = input.required<number>();     // מזהה הטיול - מגיע מדף פרטי הטיול
+  price = input.required<number>();      // מחיר לאדם - לחישוב הסכום הכולל
   bookingChanged = output<void>();       // מודיע לדף שההרשמה השתנתה (כדי לעדכן את מספר הנרשמים)
 
   currentUser = this.authService.currentUser;   // המשתמש המחובר (null = אורח)

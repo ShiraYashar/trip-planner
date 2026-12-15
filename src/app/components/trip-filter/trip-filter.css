@@ -1,20 +1,18 @@
 .filter {
-  direction: rtl;
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   align-items: end;
-  gap: 12px;
-  margin-bottom: 20px;
+  gap: 14px;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
 }
 
-label {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+.wide {
+  grid-column: span 2;
 }
 
 .error {
-  width: 100%;
-  margin: 0;
-  color: #c62828;
+  grid-column: 1 / -1;
 }

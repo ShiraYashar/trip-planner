@@ -1,12 +1,20 @@
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  gap: 40px 24px;
+}
+
+/* כרטיס חדש ברשימה עולה למקומו */
+.enter {
+  animation: rise 0.5s both;
 }
 
 .empty {
   grid-column: 1 / -1;
+  padding: 64px 20px;
+  border: 2px dashed var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: 18px;
   text-align: center;
-  color: #6b7280;
-  padding: 40px 0;
 }

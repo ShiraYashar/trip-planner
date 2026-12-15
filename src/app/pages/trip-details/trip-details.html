@@ -1,28 +1,42 @@
-<a routerLink="/home/all-trips" class="back-link">→ חזרה לכל הטיולים</a>
-
 @if (loading()) {
-<p>טוען...</p>
+  <p role="status">טוען...</p>
 } @else if (errorMessage()) {
-<p class="error">{{ errorMessage() }}</p>
+  <p class="error">{{ errorMessage() }}</p>
+  <a routerLink="/home/all-trips">→ לכל הטיולים</a>
 } @else if (trip(); as trip) {
-<div class="details">
-  @if (trip.imageUrl) {
-  <img [src]="trip.imageUrl" [alt]="trip.name" class="image" />
-  } @else {
-  <div class="image no-image">אין תמונה</div>
-  }
+  <header class="cover bleed">
+    <app-trip-image class="image" [src]="trip.imageUrl" [destination]="trip.destination" />
+    <div class="heading">
+      <a routerLink="/home/all-trips">→ לכל הטיולים</a>
+      <h1>{{ trip.destination }}</h1>
+      <p>{{ trip.name }}</p>
+    </div>
+  </header>
 
-  <div class="info">
-    <h2 class="name">{{ trip.name }}</h2>
+  <div class="details">
+    <div class="info">
+      <dl>
+        <div><dt>תאריך</dt><dd>{{ trip.date | date: 'd.M.yyyy' }}</dd></div>
+        <div><dt>מחיר לאדם</dt><dd>{{ trip.price }} ₪</dd></div>
+        <div><dt>נרשמים</dt><dd>{{ trip.registeredCount }} מתוך {{ trip.maxPeople }}</dd></div>
+      </dl>
 
-    <p><strong>יעד:</strong> {{ trip.destination }}</p>
-    <p><strong>תאריך:</strong> {{ trip.date | date: 'dd/MM/yyyy' }}</p>
-    <p><strong>מחיר:</strong> {{ trip.price }} ₪</p>
-    <p><strong>נרשמים:</strong> {{ trip.registeredCount }} מתוך {{ trip.maxPeople }}</p>
+      <!-- מד תפוסה: כמה מהמקומות כבר נתפסו -->
+      <div class="seats" aria-hidden="true">
+        <div [style.width.%]="(trip.registeredCount / trip.maxPeople) * 100"></div>
+      </div>
 
-    <p class="description">{{ trip.description }}</p>
+      <p class="description">{{ trip.description }}</p>
 
-    <app-trip-booking [tripId]="trip.id" (bookingChanged)="loadTrip()" />
+      @if (trip.tags.length > 0) {
+        <ul>
+          @for (tag of trip.tags; track tag) {
+            <li>{{ tag }}</li>
+          }
+        </ul>
+      }
+    </div>
+
+    <app-trip-booking [tripId]="trip.id" [price]="trip.price" (bookingChanged)="loadTrip()" />
   </div>
-</div>
 }

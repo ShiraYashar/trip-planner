@@ -1,9 +1,10 @@
-<h2>My Trips</h2>
+<h1>הטיולים שלי</h1>
 
 @if (loading()) {
-  <p>טוען...</p>
+  <app-trip-skeleton />
 } @else if (errorMessage()) {
-  <p>{{ errorMessage() }}</p>
+  <p class="error">{{ errorMessage() }}</p>
 } @else {
   <app-trip-list [trips]="trips()" />
+  <app-booking-history />
 }

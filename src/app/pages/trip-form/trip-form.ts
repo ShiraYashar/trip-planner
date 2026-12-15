@@ -1,13 +1,16 @@
 import { formatDate } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, input, OnInit, signal } from '@angular/core';
-import { Observable } from 'rxjs';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { map, Observable } from 'rxjs';
 import {
   AbstractControl, FormControl, FormGroup, ReactiveFormsModule,
   ValidationErrors, ValidatorFn, Validators,
 } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { Trip } from '../../models/trip';
 import { TripInput } from '../../models/trip-input';
+import { TripCard } from '../../components/trip-card/trip-card';
 import { AuthService } from '../../services/auth-service';
 import { TripService } from '../../services/trip-service';
 
@@ -18,7 +21,7 @@ const notPastDate: ValidatorFn = (control: AbstractControl): ValidationErrors | 
 };
 
 @Component({
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, TripCard],
   selector: 'app-trip-form',
   styleUrl: './trip-form.css',
   templateUrl: './trip-form.html',
@@ -64,11 +67,32 @@ export class TripForm implements OnInit{
     }),
   });
 
-    // בעריכה - מביאים את הטיול כדי למלא את הטופס
+  // תצוגה מקדימה - כרטיס שמתעדכן תוך כדי הקלדה
+  preview = toSignal(this.tripForm.valueChanges.pipe(map(() => this.buildPreview())), {
+    initialValue: this.buildPreview(),
+  });
+
+  // בעריכה - מביאים את הטיול כדי למלא את הטופס
   ngOnInit(): void {
     if (this.id() && this.isAdmin()) {
       this.loadTrip();
     }
+  }
+
+  // הופכת את מה שמולא בטופס לטיול שאפשר להציג בכרטיס
+  private buildPreview(): Trip {
+    const form = this.tripForm.getRawValue();
+    return {
+      ...form,
+      id: 0,
+      name: form.name || 'שם הטיול',
+      destination: form.destination || 'יעד',
+      date: form.date || formatDate(new Date(), 'yyyy-MM-dd', 'en-US'),
+      price: form.price ?? 0,
+      maxPeople: form.maxPeople ?? 100,
+      registeredCount: 0,
+      tags: [],
+    };
   }
 
   private loadTrip(): void {

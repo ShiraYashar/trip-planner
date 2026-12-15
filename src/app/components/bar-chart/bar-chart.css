@@ -1,0 +1,52 @@
+ul {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: grid;
+  grid-template-columns: minmax(70px, 30%) 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+
+li:hover {
+  background: var(--sea-soft);
+}
+
+.label {
+  overflow-wrap: anywhere;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-inline-end: 36px;
+}
+
+.bar {
+  flex-shrink: 0;
+  height: 18px;
+  border-start-end-radius: 4px;
+  border-end-end-radius: 4px;
+  background: var(--sea);
+  transform-origin: right;
+  animation: grow 0.8s both;
+}
+
+.value {
+  font-weight: 700;
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}

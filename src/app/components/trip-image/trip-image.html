@@ -1,0 +1,56 @@
+@if (showPhoto()) {
+  <img [src]="src()" [alt]="destination()" (error)="onError()" />
+} @else {
+  <svg
+    viewBox="0 0 400 240"
+    preserveAspectRatio="xMidYMax slice"
+    role="img"
+    [attr.aria-label]="'איור: ' + destination()"
+    [style.background]="sky()"
+  >
+    <circle cx="290" cy="78" r="36" [attr.fill]="colors()[2]" />
+
+    @switch (scene()) {
+      @case ('city') {
+        <path [attr.fill]="colors()[3]" d="M0 240V150h30v-25h34v40h22V96h38v62h26v-34h30v48h30V110h34v54h28v-30h36v26h30v-44h32v30h30v94z" />
+        <path [attr.fill]="colors()[4]" d="M0 240v-56h42v-22h36v38h24v-64l14-40 14 40v64h34v-30h40v42h34v-66h44v50h30v-28h38v34h50v38z" />
+        <path [attr.fill]="colors()[5]" d="M0 240v-28h58v-18h40v22h52v-36h36v30h62v-20h48v26h46v-34h34v28h24v30z" />
+        <g [attr.fill]="colors()[2]">
+          <path d="M52 172h6v8h-6zM64 172h6v8h-6zM52 186h6v8h-6zM172 180h6v8h-6zM186 180h6v8h-6zM252 144h6v8h-6zM266 144h6v8h-6zM252 160h6v8h-6zM326 182h6v8h-6zM340 182h6v8h-6zM162 192h6v8h-6z" />
+        </g>
+      }
+      @case ('mountains') {
+        <path [attr.fill]="colors()[3]" d="M0 240v-78l70-72 62 60 58-88 92 110 50-42 68 62v48z" />
+        <path fill="#fff" opacity=".85" d="M190 62l-22 34 14-4 10 10 10-10 14 4zM70 90l-18 19 12-2 8 8 8-8 10 4z" />
+        <path [attr.fill]="colors()[4]" d="M0 240v-40l86-50 80 52 74-64 92 66 68-36v72z" />
+        <path [attr.fill]="colors()[5]" d="M0 240v-20q100-30 200-6t200-10v36z" />
+        <path [attr.fill]="colors()[5]" d="M40 218l14-40 14 40zM66 220l11-32 11 32zM330 216l15-44 15 44zM304 220l11-32 11 32z" />
+      }
+      @case ('sea') {
+        <path [attr.fill]="colors()[3]" d="M0 170q40-44 92-34 34-30 74 34z" />
+        <path [attr.fill]="colors()[4]" d="M0 168h400v72H0z" />
+        <g class="float">
+          <path fill="#fff" d="M214 170V84l48 86zM206 170v-66l-34 66z" />
+          <path [attr.fill]="colors()[5]" d="M160 176h110q-8 22-28 22h-58q-18 0-24-22z" />
+        </g>
+        <path [attr.fill]="colors()[5]" d="M0 206q25-12 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0v34H0z" />
+        <path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" d="M90 70q8-9 15 0 8-9 15 0M132 46q6-7 11 0 6-7 11 0" />
+      }
+      @default {
+        <path [attr.fill]="colors()[3]" d="M0 240v-62q60-44 128-18t130-14 142 24v70z" />
+        <path [attr.fill]="colors()[4]" d="M0 240v-36q90-40 190-8t210-22v66z" />
+        <path [attr.fill]="colors()[5]" d="M0 240v-12q130-34 240-8t160-10v30z" />
+        <g class="float">
+          <path [attr.fill]="colors()[5]" d="M130 24c-32 0-50 22-50 48 0 28 32 52 42 62h16c10-10 42-34 42-62 0-26-18-48-50-48z" />
+          <path [attr.fill]="colors()[2]" d="M130 24c-14 0-22 22-22 48 0 28 12 52 16 62h12c4-10 16-34 16-62 0-26-8-48-22-48z" />
+          <path [attr.fill]="colors()[4]" d="M122 144h16v12h-16z" />
+          <path [attr.stroke]="colors()[4]" stroke-width="1.5" d="M122 134v10M138 134v10" />
+        </g>
+        <g transform="translate(236 70) scale(.4)">
+          <path [attr.fill]="colors()[4]" d="M0-60c-32 0-50 22-50 48C-50 16-18 40-8 50H8C18 40 50 16 50-12c0-26-18-48-50-48z" />
+          <path [attr.fill]="colors()[4]" d="M-8 58H8v12H-8z" />
+        </g>
+      }
+    }
+  </svg>
+}

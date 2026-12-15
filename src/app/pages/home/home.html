@@ -1,16 +1,25 @@
 <header class="header">
-  <span class="logo">Trip Planner</span>
+  <a class="logo" routerLink="all-trips">
+    <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+      <path fill="var(--sun)" d="M30 3 2 14l9 4z" />
+      <path fill="#fff" d="M30 3 11 18l2 11 5-7 6 4z" />
+    </svg>
+    Trip Planner
+  </a>
 
   <nav class="nav">
     <a routerLink="all-trips" routerLinkActive="active">All Trips</a>
 
     @if (authService.currentUser(); as user) {
-    <a routerLink="my-trips" routerLinkActive="active">My Trips</a>
-    <span class="user-name">שלום, {{ user.fullName }}</span>
-    <button class="logout" (click)="logout()">Logout</button>
+      <a routerLink="my-trips" routerLinkActive="active">My Trips</a>
+      @if (authService.isAdmin()) {
+        <a routerLink="reports" routerLinkActive="active">דוחות</a>
+      }
+      <span class="user-name">שלום, {{ user.fullName }}</span>
+      <button class="logout" (click)="logout()">Logout</button>
     } @else {
-    <a routerLink="/login">התחברות</a>
-    <a routerLink="/register">הרשמה</a>
+      <a routerLink="/login">התחברות</a>
+      <a routerLink="/register" class="join">הרשמה</a>
     }
   </nav>
 </header>

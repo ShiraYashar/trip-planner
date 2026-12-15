@@ -8,6 +8,7 @@ import { Component, input, output } from '@angular/core';
 })
 export class ConfirmDialog {
   message = input('האם אתה בטוח?');
+  details = input('');          // הסבר נוסף מתחת לשאלה (ריק = בלי)
   confirmed = output<void>();   // לחצו "אישור"
   cancelled = output<void>();   // לחצו "ביטול"
 }

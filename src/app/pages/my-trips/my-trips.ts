@@ -4,9 +4,11 @@ import { AuthService } from '../../services/auth-service';
 import { TripService } from '../../services/trip-service';
 import { Trip } from '../../models/trip';
 import { TripList } from '../../components/trip-list/trip-list';
+import { TripSkeleton } from '../../components/trip-skeleton/trip-skeleton';
+import { BookingHistory } from '../../components/booking-history/booking-history';
 
 @Component({
-  imports: [TripList],
+  imports: [TripList, TripSkeleton, BookingHistory],
   selector: 'app-my-trips',
   styleUrl: './my-trips.css',
   templateUrl: './my-trips.html',

@@ -1,29 +1,46 @@
-<h2>All Trips</h2>
+<app-trips-hero />
 
-@if (isAdmin()) {
-  <a routerLink="/home/add-trip">הוספת טיול</a>
-}
+<!-- אחרי סינון גוללים אל הרשימה -->
+<app-trip-filter
+  #filter
+  class="filter"
+  (filterChanged)="onFilterChanged($event); list.scrollIntoView({ behavior: 'smooth' })"
+/>
 
-<app-trip-filter (filterChanged)="onFilterChanged($event)" />
+<app-popular-trips (destinationSelected)="filter.selectDestination($event)" />
 
-<!-- הרשימה נשארת על המסך גם בזמן שטוענים עוד -->
-@if (trips().length > 0 || (!loading() && !errorMessage())) {
-  <app-trip-list
-    [trips]="trips()"
-    [showAdminActions]="isAdmin()"
-    (deleteClicked)="tripToDelete.set($event)"
-  />}
+<div class="title" #list>
+  <h2>כל הטיולים</h2>
+  @if (isAdmin()) {
+    <a routerLink="/home/add-trip" class="btn">הוספת טיול</a>
+  }
+</div>
 
-@if (errorMessage()) {
-  <p>{{ errorMessage() }}</p>
-}
+<div class="results">
+  <!-- הרשימה נשארת על המסך גם בזמן שטוענים עוד -->
+  @if (trips().length > 0 || (!loading() && !errorMessage())) {
+    <app-trip-list
+      [trips]="trips()"
+      [showAdminActions]="isAdmin()"
+      (deleteClicked)="tripToDelete.set($event)"
+    />
+  }
 
-@if (loading()) {
-  <p>טוען...</p>
-} @else if (hasMore()) {
-  <button type="button" (click)="loadMore()">טען עוד</button>
-}
+  @if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+  }
 
-@if (tripToDelete()) {
-  <app-confirm-dialog (confirmed)="deleteTrip()" (cancelled)="tripToDelete.set(null)" />
+  @if (loading()) {
+    <app-trip-skeleton />
+  } @else if (hasMore()) {
+    <button type="button" class="more" (click)="loadMore()">טען עוד</button>
+  }
+</div>
+
+@if (tripToDelete(); as trip) {
+  <app-confirm-dialog
+    [details]="'הטיול &quot;' + trip.name + '&quot; יימחק לתמיד'"
+    (confirmed)="deleteTrip()"
+    (cancelled)="tripToDelete.set(null)"
+  />
 }

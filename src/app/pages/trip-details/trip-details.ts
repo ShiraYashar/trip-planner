@@ -4,10 +4,11 @@ import { RouterLink } from '@angular/router';
 import { TripService } from '../../services/trip-service';
 import { Trip } from '../../models/trip';
 import { HttpErrorResponse } from '@angular/common/http';
+import { TripImage } from '../../components/trip-image/trip-image';
 import { TripBooking } from '../../components/trip-booking/trip-booking';
 
 @Component({
-imports: [DatePipe, RouterLink, TripBooking],
+  imports: [DatePipe, RouterLink, TripBooking, TripImage],
   selector: 'app-trip-details',
   styleUrl: './trip-details.css',
   templateUrl: './trip-details.html',
