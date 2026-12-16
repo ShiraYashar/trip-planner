@@ -3,10 +3,9 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { HttpErrorResponse } from '@angular/common/http';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth-service';
-import { TripImage } from '../../components/trip-image/trip-image';
 
 @Component({
-  imports: [ReactiveFormsModule, RouterLink, TripImage],
+  imports: [ReactiveFormsModule, RouterLink],
   selector: 'app-login',
   styleUrl: './login.css',
   templateUrl: './login.html',

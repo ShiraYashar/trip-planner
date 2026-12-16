@@ -171,32 +171,307 @@ input.ng-touched.ng-invalid {
   margin: -28px calc(50% - 50vw) 0;
 }
 
-/* ---------- דפי התחברות והרשמה: תמונה על כל המסך וכרטיס מעליה ---------- */
+/* ---------- דפי התחברות והרשמה: שמיים זזים, תמונות מהטיולים וכרטיס עלייה למטוס ---------- */
 .auth {
   position: relative;
+  isolation: isolate;
   min-height: 100vh;
   display: grid;
-  padding: 32px clamp(16px, 5vw, 72px);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 440px);
+  align-items: center;
+  gap: clamp(32px, 6vw, 96px);
+  padding: 40px clamp(16px, 6vw, 96px);
+  overflow: hidden;
+  background: linear-gradient(140deg, #0a2230 0%, #0c4a57 50%, #11787d 100%);
+  color: white;
 }
 
-.auth app-trip-image {
+/* השכבה הזזה שמאחורי הכל */
+.sky {
   position: absolute;
   inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* רשת נקודות עדינה */
+.sky::before {
+  content: '';
+  position: absolute;
+  inset: -40px;
+  background: radial-gradient(rgb(255 255 255 / 0.12) 1.2px, transparent 1.5px) 0 0 / 26px 26px;
+  animation: dots 40s linear infinite;
+}
+
+/* כתמי אור צבעוניים שזזים לאט */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.55;
+  animation: wander 18s ease-in-out infinite alternate;
+}
+
+.blob.b1 {
+  width: 420px;
+  height: 420px;
+  top: -120px;
+  right: 8%;
+  background: var(--sun);
+  opacity: 0.35;
+}
+
+.blob.b2 {
+  width: 360px;
+  height: 360px;
+  bottom: -120px;
+  left: 30%;
+  background: var(--coral);
+  animation-duration: 22s;
+  animation-delay: -6s;
+}
+
+.blob.b3 {
+  width: 300px;
+  height: 300px;
+  top: 35%;
+  left: -80px;
+  background: #3fc1c9;
+  animation-duration: 26s;
+  animation-delay: -12s;
+}
+
+/* עננים שנעים לרוחב המסך */
+.cloud {
+  position: absolute;
+  width: 120px;
+  height: 40px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.14);
+  animation: cloud 60s linear infinite;
+}
+
+.cloud::before,
+.cloud::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: inherit;
+}
+
+.cloud::before {
+  width: 56px;
+  height: 56px;
+  top: -28px;
+  left: 18px;
+}
+
+.cloud::after {
+  width: 40px;
+  height: 40px;
+  top: -18px;
+  left: 62px;
+}
+
+.cloud.c1 { top: 14%; animation-delay: -10s; }
+.cloud.c2 { top: 58%; animation-duration: 80s; animation-delay: -45s; scale: 1.5; }
+.cloud.c3 { top: 82%; animation-duration: 70s; animation-delay: -25s; scale: 0.8; }
+
+/* מסלול הטיסה המקווקו */
+.route {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: rgb(255 255 255 / 0.35);
+  stroke-width: 2;
+  stroke-dasharray: 2 10;
+  stroke-linecap: round;
+  animation: march 2s linear infinite;
+}
+
+/* המטוס שטס לאורך המסלול */
+.plane {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  color: var(--sun);
+  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.3));
+  animation: fly 16s ease-in-out infinite;
+}
+
+.plane path {
+  fill: currentColor;
+}
+
+/* ---------- הצד של הטקסט והתמונות ---------- */
+.intro {
+  position: relative;
+  animation: rise 0.8s both;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.08);
+  backdrop-filter: blur(6px);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sun);
+  box-shadow: 0 0 0 0 var(--sun);
+  animation: ping 2s infinite;
+}
+
+.intro h1 {
+  margin-top: 20px;
+  font-size: clamp(64px, 10vw, 140px);
+  line-height: 0.82;
+}
+
+/* המילה המודגשת - צבע זורם */
+.intro h1 span {
+  background: linear-gradient(90deg, var(--sun), #ff8a5c, var(--coral), var(--sun)) 0 0 / 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: flow 6s linear infinite;
+}
+
+.intro > p {
+  max-width: 34ch;
+  margin-top: 18px;
+  color: rgb(255 255 255 / 0.8);
+  font-size: 19px;
+}
+
+/* תמונות פולארויד מרחפות */
+.polaroids {
+  display: flex;
+  gap: 18px;
+  margin-top: 40px;
+}
+
+.polaroid {
+  width: clamp(110px, 12vw, 170px);
+  margin: 0;
+  padding: 8px 8px 0;
+  border-radius: 6px;
+  background: white;
+  color: var(--ink);
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.35);
+  rotate: -6deg;
+  animation: bob 5s ease-in-out infinite alternate;
+  transition: rotate 0.3s, scale 0.3s;
+}
+
+.polaroid:nth-child(2) {
+  rotate: 4deg;
+  margin-top: 30px;
+  animation-delay: -1.5s;
+}
+
+.polaroid:nth-child(3) {
+  rotate: -2deg;
+  animation-delay: -3s;
+}
+
+.polaroid:hover {
+  rotate: 0deg;
+  scale: 1.08;
+  z-index: 1;
+}
+
+.polaroid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.polaroid figcaption {
+  padding: 6px 0 8px;
+  font-family: var(--display);
+  font-size: 26px;
+  line-height: 1;
+  text-align: center;
+}
+
+/* ---------- הכרטיס של הטופס: כרטיס עלייה למטוס עם מסגרת צבעונית מסתובבת ---------- */
+@property --spin {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
 }
 
 .form-card {
   position: relative;
-  align-self: center;
-  justify-self: start;
-  width: min(100%, 430px);
-  padding: 36px 32px;
-  border-radius: 20px;
-  background: var(--surface);
-  box-shadow: 0 24px 60px rgb(10 28 38 / 0.35);
-  animation: rise 0.6s both;
+  width: 100%;
+  padding: 0 32px 30px;
+  border: 3px solid transparent;
+  border-radius: 24px;
+  background: linear-gradient(var(--surface), var(--surface)) padding-box,
+    conic-gradient(from var(--spin), var(--sun), var(--coral), var(--sea), #3fc1c9, var(--sun)) border-box;
+  color: var(--ink);
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.4);
+  animation: rise 0.7s 0.15s both, spin 6s linear infinite;
   display: flex;
   flex-direction: column;
   gap: 18px;
+}
+
+/* ראש הכרטיס: TLV ✈ ? */
+.boarding {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 -32px;
+  padding: 18px 32px;
+  border-bottom: 2px dashed var(--line);
+  font-family: var(--display);
+  font-size: 34px;
+  line-height: 1;
+}
+
+.boarding small {
+  display: block;
+  color: var(--muted);
+  font-family: 'Rubik', Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.boarding .line {
+  flex: 1;
+  position: relative;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 12px);
+}
+
+/* המטוס הקטן שנע בין שני היעדים */
+.boarding .line::after {
+  content: '✈';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  color: var(--coral);
+  font-family: Arial, sans-serif;
+  font-size: 22px;
+  transform: translate(-50%, -55%) scaleX(-1);
+  animation: hop 3.5s ease-in-out infinite;
 }
 
 .form-card h1 {
@@ -209,21 +484,139 @@ input.ng-touched.ng-invalid {
   gap: 14px;
 }
 
+.form-card input {
+  background: var(--paper);
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.form-card input:focus {
+  background: var(--surface);
+  box-shadow: 0 0 0 4px var(--sea-soft);
+  outline: none;
+}
+
+/* הכפתור הראשי עם הבזק אור שעובר עליו */
+.form-card button[type='submit'] {
+  position: relative;
+  overflow: hidden;
+  margin-top: 6px;
+  padding-block: 13px;
+  font-size: 17px;
+}
+
+.form-card button[type='submit']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.45) 50%, transparent 70%);
+  translate: -120% 0;
+  animation: shine 3.5s ease-in-out infinite;
+}
+
+.form-card .switch {
+  color: var(--muted);
+  text-align: center;
+}
+
+.form-card .back {
+  align-self: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ---------- תנועות של דפי ההתחברות ---------- */
+@keyframes dots {
+  to { translate: 26px 26px; }
+}
+
+@keyframes wander {
+  to { translate: 90px 60px; scale: 1.2; }
+}
+
+@keyframes cloud {
+  from { left: -200px; }
+  to { left: 110%; }
+}
+
+@keyframes march {
+  to { stroke-dashoffset: -24; }
+}
+
+@keyframes fly {
+  0% { left: -5%; top: 75%; rotate: -10deg; opacity: 0; }
+  8% { opacity: 1; }
+  25% { left: 24%; top: 65%; rotate: -25deg; }
+  50% { left: 50%; top: 45%; rotate: -38deg; }
+  75% { left: 76%; top: 25%; rotate: -30deg; }
+  92% { opacity: 1; }
+  100% { left: 105%; top: 15%; rotate: -15deg; opacity: 0; }
+}
+
+@keyframes ping {
+  to { box-shadow: 0 0 0 10px transparent; }
+}
+
+@keyframes flow {
+  to { background-position: 300% 0; }
+}
+
+@keyframes bob {
+  to { translate: 0 -14px; }
+}
+
+@keyframes spin {
+  to { --spin: 360deg; }
+}
+
+/* מימין (TLV) לשמאל (היעד) */
+@keyframes hop {
+  from { left: 100%; opacity: 0; }
+  15%, 85% { opacity: 1; }
+  to { left: 0; opacity: 0; }
+}
+
+@keyframes shine {
+  60%, 100% { translate: 120% 0; }
+}
+
+/* במסך צר: הטקסט למעלה, בלי התמונות, והטופס מתחתיו */
+@media (max-width: 900px) {
+  .auth {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 28px;
+    padding-block: 32px;
+  }
+
+  .intro {
+    text-align: center;
+  }
+
+  .intro > p {
+    margin-inline: auto;
+  }
+
+  .polaroids {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .form-card {
+    padding-inline: 20px;
+  }
+
+  .boarding {
+    margin-inline: -20px;
+    padding-inline: 20px;
+  }
+}
+
 /* ---------- תנועה ---------- */
 @keyframes rise {
   from {
     opacity: 0;
     transform: translateY(24px);
-  }
-}
-
-@media (max-width: 760px) {
-  .auth {
-    padding-block: 24px;
-  }
-
-  .form-card {
-    padding: 28px 20px;
   }
 }
 

@@ -29,6 +29,7 @@ export class AllTrips implements OnInit {
   loading = signal(true);           // האם עדיין טוענים מהשרת
   errorMessage = signal('');        // הודעת שגיאה (ריק = אין שגיאה)
   hasMore = signal(false);          // האם יש בשרת עוד טיולים להציג
+  totalCount = signal(0);           // כמה טיולים יש בשרת לפי הסינון
 
   tripToDelete = signal<Trip | null>(null);   // הטיול שמחכה לאישור מחיקה (null = החלון סגור)
 
@@ -88,6 +89,7 @@ export class AllTrips implements OnInit {
         this.trips.update((trips) => [...trips, ...result.items]);
         this.currentPage = page;
         this.hasMore.set(page < result.totalPages);
+        this.totalCount.set(result.totalCount);
         this.loading.set(false);
       },
       error: () => {

@@ -13,10 +13,30 @@
   </div>
 
   <div class="line">
-    <span>{{ trip().date | date: 'd.M.yyyy' }}</span>
+    <span>
+      {{ trip().date | date: 'd.M.yyyy' }}
+      @if (countdown()) {
+        <span class="countdown">{{ countdown() }}</span>
+      }
+    </span>
     <!-- הקישור נמתח על כל הכרטיס, כך שאפשר ללחוץ בכל מקום -->
     <a [routerLink]="['/home/trip-details', trip().id]">לפרטי הטיול ←</a>
   </div>
+
+  @if (!isPast()) {
+    <div class="seats">
+      <span class="meter" aria-hidden="true">
+        <span [style.width.%]="fullPercent()" [class.hot]="seatsLeft() <= 5"></span>
+      </span>
+      <small>
+        @if (seatsLeft() > 0) {
+          נשארו {{ seatsLeft() }} מתוך {{ trip().maxPeople }} מקומות
+        } @else {
+          הטיול מלא
+        }
+      </small>
+    </div>
+  }
 
   @if (trip().tags.length > 0) {
     <ul class="tags">
