@@ -1,3 +1,15 @@
+<!-- רקע הדף: נקודות, כתמי צבע וציורים קטנים שמרחפים (קישוט בלבד) -->
+<div class="page-bg" aria-hidden="true">
+  <span class="blob b1"></span>
+  <span class="blob b2"></span>
+  <span class="blob b3"></span>
+  <svg class="doodle d1" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z" /></svg>
+  <svg class="doodle d2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20" /></svg>
+  <svg class="doodle d3" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z" /><circle cx="12" cy="10" r="2.5" /></svg>
+  <svg class="doodle d4" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2" /><path d="M9 7V4h6v3M4 12h16" /></svg>
+  <svg class="doodle d5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="m15.5 8.5-2 5-5 2 2-5z" /></svg>
+</div>
+
 <app-trips-hero />
 
 <!-- אחרי סינון גוללים אל הרשימה -->
@@ -10,10 +22,17 @@
 <app-popular-trips (destinationSelected)="filter.selectDestination($event)" />
 
 <div class="title" #list>
-  <h2>כל הטיולים</h2>
-  @if (isAdmin()) {
-    <a routerLink="/home/add-trip" class="btn">הוספת טיול</a>
-  }
+  <h2>
+    כל הטיולים
+    @if (!loading() || trips().length > 0) {
+      <span class="count">{{ totalCount() }} טיולים</span>
+    }
+  </h2>
+  <div class="title-actions">
+    @if (isAdmin()) {
+      <a routerLink="/home/add-trip" class="btn">הוספת טיול</a>
+    }
+  </div>
 </div>
 
 <div class="results">

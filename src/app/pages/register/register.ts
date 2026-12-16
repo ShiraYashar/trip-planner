@@ -6,7 +6,6 @@ import {
 import { HttpErrorResponse } from '@angular/common/http';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth-service';
-import { TripImage } from '../../components/trip-image/trip-image';
 
 // בדיקה על כל הטופס: האם הסיסמה ואימות הסיסמה זהים
 const passwordsMatch: ValidatorFn = (form: AbstractControl): ValidationErrors | null => {
@@ -16,7 +15,7 @@ const passwordsMatch: ValidatorFn = (form: AbstractControl): ValidationErrors | 
 };
 
 @Component({
-  imports: [ReactiveFormsModule, RouterLink, TripImage],
+  imports: [ReactiveFormsModule, RouterLink],
   selector: 'app-register',
   styleUrl: './register.css',
   templateUrl: './register.html',

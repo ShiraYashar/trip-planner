@@ -139,3 +139,72 @@ h1 {
     width: auto;
   }
 }
+
+/* ---------- עננים ומטוס מעל התמונה ---------- */
+.sky {
+  z-index: 1;
+}
+
+.sky .route {
+  stroke: rgb(255 255 255 / 0.25);
+}
+
+.sky .plane {
+  width: 38px;
+  height: 38px;
+  animation-duration: 20s;
+}
+
+/* "הפעם?" - קו צהוב שמצטייר מתחת למילה */
+.mark {
+  position: relative;
+  white-space: nowrap;
+}
+
+.mark::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset-inline: -4px;
+  bottom: 4px;
+  height: 0.22em;
+  border-radius: 999px;
+  background: var(--sun);
+  opacity: 0.85;
+  transform-origin: right;
+  animation: underline 0.8s 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes underline {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* הכרטיס הצהוב מתנדנד קלות ומבריק במעבר עכבר */
+.ticket {
+  position: relative;
+}
+
+.ticket::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.5) 50%, transparent 65%);
+  translate: -120% 0;
+  transition: translate 0.7s;
+}
+
+.ticket:hover::after {
+  translate: 120% 0;
+}
+
+.days strong {
+  display: inline-block;
+  animation: tick 2.4s ease-in-out infinite;
+}
+
+@keyframes tick {
+  0%, 70%, 100% { scale: 1; }
+  80% { scale: 1.12; }
+}

@@ -4,6 +4,7 @@
 
 .photo {
   position: relative;
+  transition: translate 0.35s, box-shadow 0.35s;
   height: 300px;
   margin-bottom: 14px;
   overflow: hidden;
@@ -126,4 +127,88 @@ h3 {
 .actions button {
   flex: 1;
   padding: 7px 12px;
+}
+
+/* ---------- ספירה לאחור ---------- */
+.countdown {
+  margin-inline-start: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgb(255 194 51 / 0.3);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ---------- פס המקומות ---------- */
+.seats {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 10px;
+  color: var(--muted);
+}
+
+.meter {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--sea-soft);
+}
+
+.meter span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--sea);
+  animation: fill 0.9s ease-out both;
+  transform-origin: right;
+}
+
+.meter span.hot {
+  background: var(--coral);
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* ---------- במעבר עכבר: התמונה עולה, מקבלת צל והבזק אור ---------- */
+.card:hover .photo {
+  translate: 0 -6px;
+  box-shadow: 0 22px 40px rgb(18 48 63 / 0.28);
+}
+
+.photo::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%);
+  translate: -120% 0;
+  pointer-events: none;
+  transition: translate 0.8s;
+}
+
+.card:hover .photo::before {
+  translate: 120% 0;
+}
+
+/* שם היעד זז קצת כשעוברים על הכרטיס */
+h3 {
+  transition: translate 0.35s;
+}
+
+.card:hover h3 {
+  translate: 0 -4px;
+}
+
+.line a {
+  transition: letter-spacing 0.3s;
+}
+
+.card:hover .line a {
+  letter-spacing: 0.02em;
 }

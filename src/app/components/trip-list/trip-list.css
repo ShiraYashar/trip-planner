@@ -18,3 +18,10 @@
   font-size: 18px;
   text-align: center;
 }
+
+/* הכרטיסים נכנסים אחד אחרי השני */
+.enter:nth-child(6n + 2) { animation-delay: 0.08s; }
+.enter:nth-child(6n + 3) { animation-delay: 0.16s; }
+.enter:nth-child(6n + 4) { animation-delay: 0.24s; }
+.enter:nth-child(6n + 5) { animation-delay: 0.32s; }
+.enter:nth-child(6n + 6) { animation-delay: 0.4s; }

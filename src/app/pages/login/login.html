@@ -1,7 +1,48 @@
 <div class="auth">
-  <app-trip-image src="images/login.jpg" destination="כנף מטוס מעל העננים" />
+  <!-- רקע זז: כתמי אור, עננים ומטוס על מסלול מקווקו (קישוט בלבד) -->
+  <div class="sky" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+    <span class="cloud c1"></span>
+    <span class="cloud c2"></span>
+    <span class="cloud c3"></span>
+    <svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <path d="M-5 75Q25 70 50 45T105 15" vector-effect="non-scaling-stroke" />
+    </svg>
+    <svg class="plane" viewBox="0 0 24 24">
+      <path d="M21.5 12c0-.8-.7-1.4-1.5-1.4h-5.1L10 3H8l2.5 7.6H5.3L3.6 8H2l1 4-1 4h1.6l1.7-2.6h5.2L8 21h2l4.9-7.6H20c.8 0 1.5-.6 1.5-1.4Z" />
+    </svg>
+  </div>
+
+  <section class="intro">
+    <span class="eyebrow">Trip Planner</span>
+    <h1>העולם<br /><span>מחכה לך.</span></h1>
+    <p>מתחברים, בוחרים יעד ויוצאים לדרך. כל הטיולים במקום אחד.</p>
+    <div class="polaroids" aria-hidden="true">
+      <figure class="polaroid">
+        <img src="images/trip2.jpg" alt="" />
+        <figcaption>לונדון</figcaption>
+      </figure>
+      <figure class="polaroid">
+        <img src="images/trip5.jpg" alt="" />
+        <figcaption>רומא</figcaption>
+      </figure>
+      <figure class="polaroid">
+        <img src="images/trip8.jpg" alt="" />
+        <figcaption>הודו</figcaption>
+      </figure>
+    </div>
+  </section>
 
   <div class="form-card">
+    <!-- ראש כרטיס העלייה למטוס -->
+    <div class="boarding" aria-hidden="true">
+      <span><small>מ-</small>TLV</span>
+      <span class="line"></span>
+      <span><small>אל</small>???</span>
+    </div>
+
     <h1>התחברות</h1>
 
     <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">

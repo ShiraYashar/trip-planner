@@ -95,3 +95,50 @@ b {
     height: 210px;
   }
 }
+
+/* ---------- תנועה ---------- */
+/* קו צבעוני מתחת לכותרת */
+h2 {
+  position: relative;
+  display: inline-block;
+}
+
+h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  inset-inline-start: 0;
+  width: 110px;
+  height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--sun), var(--coral));
+}
+
+/* התמונות נכנסות אחת אחרי השנייה */
+li {
+  animation: rise 0.6s both;
+}
+
+li:nth-child(2) { animation-delay: 0.1s; }
+li:nth-child(3) { animation-delay: 0.2s; }
+li:nth-child(4) { animation-delay: 0.3s; }
+li:nth-child(5) { animation-delay: 0.4s; }
+
+/* המספר הצהוב קופץ ומסתובב במעבר עכבר */
+.place {
+  transition: scale 0.35s, rotate 0.35s;
+}
+
+a:hover .place {
+  scale: 1.15;
+  rotate: -8deg;
+}
+
+/* כפתורי היעדים המבוקשים */
+.destinations button {
+  transition: background-color 0.2s, border-color 0.2s, translate 0.2s;
+}
+
+.destinations button:hover:not(:disabled) {
+  translate: 0 -3px;
+}
